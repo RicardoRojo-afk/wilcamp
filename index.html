@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wilcamp - Ferretería Online</title>
+  <link rel="stylesheet" href="assets/css/wilcamp.css">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>📞 Ventas: (02) 2345 6789</span>
+    <span>🚚 Despacho a todo Chile</span>
+    <span>💳 Webpay / Transferencia</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <img src="assets/images/logo3.jpeg" alt="Wilcamp">
+      <span class="logo-text">WILCAMP</span>
+    </a>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar por producto, marca o SKU y mucho mas...">
+      <button>🔍</button>
+    </div>
+
+    <div class="header-actions">
+      <a href="#" class="icon-btn" title="Mi cuenta">👤</a>
+      <a href="#" class="icon-btn cart-icon" title="Carrito">
+        🛒<span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-categorias">
+  <div class="container nav-inner">
+    <div class="nav-menu-dropdown">
+      <button class="nav-menu-toggle">☰ Menu Categorías ▾</button>
+<div class="nav-menu-panel">
+  <a href="#">Gasfitería</a>
+  <a href="#">Pinturas</a>
+  <a href="#">Jardín</a>
+  <a href="#">Seguridad Industrial</a>
+  <a href="#">Soldadura</a>
+  <a href="#">Adhesivos y Sellantes</a>
+  <a href="#">Ferretería General</a>
+  <a href="#">Accesorios y Repuestos</a>
+  <a href="#">Iluminación</a>
+  <a href="#">Herramientas de Medición</a>
+</div>
+    </div>
+    <a href="categorias/herramientas-electricas.html">Herramientas Eléctricas</a>
+    <a href="categorias/herramientas-manuales.html">Herramientas Manuales</a>
+    <a href="categorias/herramientas-inalambricas.html">Herramientas Inalámbricas</a>
+    <a href="categorias/pernos-y-fijaciones.html">Pernos y Fijaciones</a>
+    <a href="#" class="ofertas">Ofertas</a>
+    <a href="#" class="liquidacion">Liquidaciones</a>
+    </div>
+</nav>
+
+<!-- HERO / CARRUSEL -->
+<section class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image: url('assets/images/hero/slide1.jpg');"></div>
+    <div class="hero-slide" style="background-image: url('assets/images/hero/slide2.jpg');"></div>
+    <div class="hero-slide" style="background-image: url('assets/images/hero/slide3.jpg');"></div>
+    <div class="hero-slide" style="background-image: url('assets/images/hero/slide4.jpg');"></div>
+  </div>
+
+  <button class="hero-arrow prev" onclick="moveHero(-1)">❮</button>
+  <button class="hero-arrow next" onclick="moveHero(1)">❯</button>
+
+  <div class="hero-dots" id="heroDots">
+    <span class="dot active" onclick="goToHero(0)"></span>
+    <span class="dot" onclick="goToHero(1)"></span>
+    <span class="dot" onclick="goToHero(2)"></span>
+    <span class="dot" onclick="goToHero(3)"></span>
+  </div>
+</section>
+
+<!-- MARCAS / CARRUSEL -->
+<section class="marcas">
+    <div class="container">
+    <p class="marcas-titulo">...Trabajamos con las mejores marcas en <img src="assets/images/logo3.jpeg" alt="Wilcamp" class="marcas-logo">
+    </p>
+  </div>
+  <div class="marcas-carousel">
+    <div class="marcas-track" id="marcasTrack">
+      <a class="marca-slide" href="marcas/stanley.html"><img src="assets/images/logos/stanley.png" alt="Stanley"></a>
+      <a class="marca-slide" href="marcas/makita.html"><img src="assets/images/logos/makita.png" alt="Makita"></a>
+      <a class="marca-slide" href="marcas/bosch.html"><img src="assets/images/logos/bosch.png" alt="Bosch"></a>
+      <div class="marca-slide"><img src="assets/images/logos/dewalt.png" alt="DeWalt"></div>
+      <div class="marca-slide"><img src="assets/images/logos/black-decker.png" alt="Black + Decker"></div>
+      <div class="marca-slide"><img src="assets/images/logos/hilti.png" alt="Hilti"></div>
+      <div class="marca-slide"><img src="assets/images/logos/milwaukee.png" alt="Truper"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Categorías <span>principales</span></h2>
+    <div class="categorias-grid">
+      <a href="#" class="categoria-card"><div class="cat-icon">🚿</div><h3>Gasfitería</h3></a>
+      <a href="#" class="categoria-card"><div class="cat-icon">🎨</div><h3>Pinturas</h3></a>
+      <a href="#" class="categoria-card"><div class="cat-icon">🧱</div><h3>Materiales</h3></a>
+      <a href="#" class="categoria-card"><div class="cat-icon">🧱</div><h3>Seguridad industrial</h3></a>
+      <a href="#" class="categoria-card"><div class="cat-icon">💡</div><h3>Electricidad</h3></a>
+      <a href="#" class="categoria-card"><div class="cat-icon">💡</div><h3>Ferreteria en general</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section section-gray">
+  <div class="container">
+    <h2 class="section-title">Productos <span>más vendidos</span></h2>
+    <div class="productos-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="section">
+  <div class="container beneficios">
+    <div class="beneficio"><span>🚚</span><h4>Envío a todo Chile</h4><p>En compras sobre $50.000</p></div>
+    <div class="beneficio"><span>✅</span><h4>Garantía</h4><p>Calidad y Precios Bajos</p></div>
+    <div class="beneficio"><span>💳</span><h4>Pago Seguro</h4><p>Webpay y transferencia</p></div>
+    <div class="beneficio"><span>💳</span><h4>Todo medio de Pago</h4></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h4>WIL<span>CAMP</span> 🔧</h4>
+      <p>Tu ferretería de confianza. Más de 17 años brindando las mejores herramientas y materiales.</p>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <a href="#">Herramientas</a>
+      <a href="#">Materiales</a>
+      <a href="#">Pinturas</a>
+      <a href="#">Ofertas</a>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <a href="#">Envíos</a>
+      <a href="#">Devoluciones</a>
+      <a href="#">Contacto</a>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <a href="#">📞 229040290</a>
+      <a href="#">✉️ ventas@wilcamp.cl</a>
+      <a href="#">📍 Av. Nataniel Cox 1741</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Wilcamp Ferretería. Todos los derechos reservados.</div>
+</footer>
+
+<script src="assets/js/wilcamp.js"></script>
+</body>
+</html>
